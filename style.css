@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* Base Styles */
+body {
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+}
+
+.font-serif {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 1s ease-out forwards;
+}
+
+/* Menu Items */
+.menu-card {
+    transition: all 0.3s ease;
+    border: 1px solid rgba(180, 83, 9, 0.3);
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(180, 83, 9, 0.2);
+    border-color: rgba(180, 83, 9, 0.7);
+}
+
+.menu-card img {
+    transition: transform 0.5s ease;
+}
+
+.menu-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Carousel */
+.carousel-container {
+    width: 100%;
+    position: relative;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.carousel-item {
+    min-width: 300px;
+    flex: 0 0 calc(33.333% - 14px);
+    scroll-snap-align: start;
+}
+
+@media (max-width: 768px) {
+    .carousel-item {
+        flex: 0 0 calc(50% - 10px);
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-item {
+        flex: 0 0 100%;
+    }
+}
+
+/* Testimonials */
+.testimonial-card {
+    min-width: 100%;
+    scroll-snap-align: start;
+}
+
+/* Gallery Modal */
+#image-modal {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#image-modal.show {
+    opacity: 1;
+}
+
+/* Form Validation */
+.error {
+    border-color: #f87171 !important;
+}
+
+.error-message {
+    color: #f87171;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: none;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 3rem;
+    }
+    
+    .hero p {
+        font-size: 1.25rem;
+    }
+}
+
+/* Enhanced Interactive Styles */
+
+/* Loading Animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* Cart Sidebar Styles */
+#cart-sidebar {
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+}
+
+#cart-toggle {
+    box-shadow: 0 4px 15px rgba(180, 83, 9, 0.4);
+    transition: all 0.3s ease;
+}
+
+#cart-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(180, 83, 9, 0.6);
+}
+
+/* Notification Styles */
+.notification {
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Enhanced Button Animations */
+button {
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Menu Filter Enhanced */
+.menu-filter {
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-filter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.menu-filter:hover::before {
+    left: 100%;
+}
+
+/* Enhanced Card Hover Effects */
+.menu-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(180, 83, 9, 0.1), rgba(245, 158, 11, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.menu-card:hover::before {
+    opacity: 1;
+}
+
+.menu-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Pulse Animation for Special Elements */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Fade In Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Enhanced Gallery Hover */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-item::after {
+    content: '🔍';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+.gallery-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 5;
+}
+
+.gallery-item:hover::before {
+    opacity: 1;
+}
+
+/* Interactive Form Elements */
+input:focus, select:focus, textarea:focus {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+}
+
+/* Navbar Scroll Effect */
+.navbar-scrolled {
+    background-color: rgba(0, 0, 0, 0.95) !important;
+    backdrop-filter: blur(20px);
+}
+
+/* Testimonial Card Enhanced */
+.testimonial-card {
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(180, 83, 9, 0.2);
+}
+
+/* Search Input Animation */
+input[type="text"] {
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+/* Responsive Enhancements */
+@media (max-width: 768px) {
+    #cart-sidebar {
+        width: 100vw;
+    }
+    
+    .carousel-item {
+        min-width: 280px;
+    }
+}
+
+/* Dark Mode Enhancements */
+@media (prefers-color-scheme: dark) {
+    .menu-card {
+        border-color: rgba(245, 158, 11, 0.3);
+    }
+}
+
+/* Accessibility Enhancements */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus Indicators */
+button:focus, a:focus {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+}

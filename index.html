@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Barakah - Premium Dining Experience</title>
+<link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="bg-black text-amber-50 font-sans">
+    <!-- Navigation Component -->
+    <custom-navbar></custom-navbar>
+<!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center bg-gradient-to-b from-black to-amber-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://static.photos/food/1200x630/42')] opacity-30 bg-cover bg-center"></div>
+        <div class="text-center relative z-10 px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 text-amber-400 font-serif">Al-Barakah</h1>
+<p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto animate-pulse">Where culinary dreams become reality</p>
+            <div class="flex gap-4 justify-center">
+                <a href="#menu" class="px-6 py-3 bg-amber-600 hover:bg-amber-700 rounded-full font-medium transition-all transform hover:scale-105">View Menu</a>
+                <a href="#reservation" class="px-6 py-3 border border-amber-600 hover:bg-amber-900 rounded-full font-medium transition-all transform hover:scale-105">Book Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 bg-black">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-amber-400">Our Story</h2>
+                <div class="w-24 h-1 bg-amber-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative group">
+                    <img src="https://static.photos/restaurant/1024x576/5" alt="Restaurant interior" class="rounded-lg shadow-2xl transform group-hover:scale-105 transition-transform">
+                    <div class="absolute inset-0 bg-amber-900 opacity-0 group-hover:opacity-20 rounded-lg transition-opacity"></div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-amber-300">Blessed Culinary Journey Since 2005</h3>
+                    <p class="mb-4 text-amber-100">Founded by Chef Ahmed Al-Rashid, Al-Barakah has been serving the community with authentic halal cuisine that honors Islamic traditions while embracing culinary excellence.</p>
+                    <p class="mb-6 text-amber-100">Our restaurant is a place of blessing (barakah) where families and friends gather to share wholesome, halal meals prepared with care, respect, and gratitude to Allah.</p>
+                    <div class="flex items-center gap-2 text-amber-400">
+                        <i data-feather="award"></i>
+                        <span>Halal Certified & Community Choice Award</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 px-4 bg-amber-950">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-amber-400">Our Menu</h2>
+                <div class="w-24 h-1 bg-amber-600 mx-auto"></div>
+                <p class="mt-4 max-w-2xl mx-auto text-amber-200">Crafted with passion, served with perfection</p>
+            </div>
+            
+            <!-- Menu Filter -->
+            <div class="flex justify-center mb-12 flex-wrap gap-2">
+                <button class="menu-filter px-4 py-2 rounded-full bg-amber-900 text-amber-100 hover:bg-amber-800 transition-all" data-category="all">All</button>
+                <button class="menu-filter px-4 py-2 rounded-full bg-black text-amber-100 hover:bg-amber-900 transition-all" data-category="starters">Starters</button>
+                <button class="menu-filter px-4 py-2 rounded-full bg-black text-amber-100 hover:bg-amber-900 transition-all" data-category="mains">Main Courses</button>
+                <button class="menu-filter px-4 py-2 rounded-full bg-black text-amber-100 hover:bg-amber-900 transition-all" data-category="desserts">Desserts</button>
+                <button class="menu-filter px-4 py-2 rounded-full bg-black text-amber-100 hover:bg-amber-900 transition-all" data-category="drinks">Drinks</button>
+            </div>
+            
+            <!-- Menu Items -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-items-container">
+                <!-- Fallback content while JavaScript loads -->
+                <div class="menu-card bg-black rounded-lg overflow-hidden border border-amber-800">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-amber-300 mb-2">Loading Menu...</h3>
+                        <p class="text-amber-200">Please wait while we load our delicious menu items.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Dishes Carousel -->
+    <section class="py-20 px-4 bg-black">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-amber-400">Signature Dishes</h2>
+                <div class="w-24 h-1 bg-amber-600 mx-auto"></div>
+            </div>
+            
+            <div class="relative">
+                <div class="carousel-container overflow-hidden">
+                    <div class="carousel-track flex transition-transform duration-500" id="carousel-track">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+                <button class="carousel-btn absolute top-1/2 -left-4 transform -translate-y-1/2 bg-amber-900 p-3 rounded-full shadow-lg hover:bg-amber-800 transition-all" id="prev-btn">
+                    <i data-feather="chevron-left"></i>
+                </button>
+                <button class="carousel-btn absolute top-1/2 -right-4 transform -translate-y-1/2 bg-amber-900 p-3 rounded-full shadow-lg hover:bg-amber-800 transition-all" id="next-btn">
+                    <i data-feather="chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="py-20 px-4 bg-amber-950">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-amber-400">Make a Reservation</h2>
+                <div class="w-24 h-1 bg-amber-600 mx-auto"></div>
+            </div>
+            
+            <form id="reservation-form" class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label for="name" class="block mb-2 text-amber-300">Full Name</label>
+                    <input type="text" id="name" class="w-full px-4 py-3 bg-black border border-amber-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600">
+                </div>
+                <div>
+                    <label for="email" class="block mb-2 text-amber-300">Email</label>
+                    <input type="email" id="email" class="w-full px-4 py-3 bg-black border border-amber-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600">
+                </div>
+                <div>
+                    <label for="date" class="block mb-2 text-amber-300">Date</label>
+                    <input type="date" id="date" class="w-full px-4 py-3 bg-black border border-amber-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600">
+                </div>
+                <div>
+                    <label for="time" class="block mb-2 text-amber-300">Time</label>
+                    <input type="time" id="time" class="w-full px-4 py-3 bg-black border border-amber-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600">
+                </div>
+                <div>
+                    <label for="guests" class="block mb-2 text-amber-300">Number of Guests</label>
+                    <select id="guests" class="w-full px-4 py-3 bg-black border border-amber-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600">
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                        <option value="5">5 People</option>
+                        <option value="6">6 People</option>
+                        <option value="7">7+ People</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="special" class="block mb-2 text-amber-300">Special Requests</label>
+                    <textarea id="special" rows="1" class="w-full px-4 py-3 bg-black border border-amber-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"></textarea>
+                </div>
+                <div class="md:col-span-2">
+                    <button type="submit" class="w-full py-3 bg-amber-700 hover:bg-amber-600 rounded-lg font-medium transition-all transform hover:scale-105">Reserve Now</button>
+                </div>
+            </form>
+            
+            <div id="reservation-success" class="hidden mt-8 p-6 bg-green-900 rounded-lg text-center">
+                <i data-feather="check-circle" class="w-12 h-12 mx-auto mb-4 text-green-400"></i>
+                <h3 class="text-xl font-bold mb-2 text-green-300">Reservation Confirmed!</h3>
+                <p class="text-green-200">We've sent a confirmation to your email. We look forward to serving you!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 px-4 bg-black">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-amber-400">What Our Guests Say</h2>
+                <div class="w-24 h-1 bg-amber-600 mx-auto"></div>
+            </div>
+            
+            <div class="relative">
+                <div class="testimonial-container overflow-hidden">
+                    <div class="testimonial-track flex transition-transform duration-500" id="testimonial-track">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+                <button class="testimonial-btn absolute top-1/2 -left-4 transform -translate-y-1/2 bg-amber-900 p-3 rounded-full shadow-lg hover:bg-amber-800 transition-all" id="testimonial-prev">
+                    <i data-feather="chevron-left"></i>
+                </button>
+                <button class="testimonial-btn absolute top-1/2 -right-4 transform -translate-y-1/2 bg-amber-900 p-3 rounded-full shadow-lg hover:bg-amber-800 transition-all" id="testimonial-next">
+                    <i data-feather="chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="py-20 px-4 bg-amber-950">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-amber-400">Gallery</h2>
+                <div class="w-24 h-1 bg-amber-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="gallery-item overflow-hidden rounded-lg cursor-pointer">
+                    <img src="https://static.photos/food/640x360/1" alt="Food" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg cursor-pointer">
+                    <img src="https://static.photos/food/640x360/2" alt="Food" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg cursor-pointer">
+                    <img src="https://static.photos/food/640x360/3" alt="Food" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg cursor-pointer">
+                    <img src="https://static.photos/food/640x360/4" alt="Food" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg cursor-pointer">
+                    <img src="https://static.photos/food/640x360/5" alt="Food" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg cursor-pointer">
+                    <img src="https://static.photos/food/640x360/6" alt="Food" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg cursor-pointer">
+                    <img src="https://static.photos/food/640x360/7" alt="Food" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg cursor-pointer">
+                    <img src="https://static.photos/food/640x360/8" alt="Food" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20 px-4 bg-black">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-amber-400">Contact Us</h2>
+                <div class="w-24 h-1 bg-amber-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-amber-300">Get in Touch</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <i data-feather="map-pin" class="text-amber-500 mt-1"></i>
+                            <div>
+                                <h4 class="font-medium text-amber-200">Address</h4>
+                                <p class="text-amber-100">Al-Barakah Street, Dubai Marina, Dubai, UAE</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i data-feather="phone" class="text-amber-500 mt-1"></i>
+                            <div>
+                                <h4 class="font-medium text-amber-200">Phone</h4>
+                                <p class="text-amber-100">+971 4 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i data-feather="mail" class="text-amber-500 mt-1"></i>
+                            <div>
+                                <h4 class="font-medium text-amber-200">Email</h4>
+                                <p class="text-amber-100">info@albarakah.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i data-feather="clock" class="text-amber-500 mt-1"></i>
+                            <div>
+                                <h4 class="font-medium text-amber-200">Hours</h4>
+                                <p class="text-amber-100">Saturday - Thursday: 12:00 PM - 11:00 PM</p>
+                                <p class="text-amber-100">Friday: 2:00 PM - 11:00 PM (After Jummah Prayer)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i data-feather="share-2" class="text-amber-500 mt-1"></i>
+                            <div>
+                                <h4 class="font-medium text-amber-200 mb-3">Follow Us</h4>
+                                <div class="flex gap-3">
+                                    <a href="https://instagram.com/albarakah_restaurant" target="_blank" rel="noopener noreferrer" 
+                                       class="p-2 bg-amber-900 hover:bg-amber-700 rounded-full transition-all transform hover:scale-110" 
+                                       title="Follow us on Instagram">
+                                        <i data-feather="instagram" class="w-5 h-5"></i>
+                                    </a>
+                                    <a href="https://facebook.com/albarakah.restaurant" target="_blank" rel="noopener noreferrer" 
+                                       class="p-2 bg-amber-900 hover:bg-amber-700 rounded-full transition-all transform hover:scale-110" 
+                                       title="Like us on Facebook">
+                                        <i data-feather="facebook" class="w-5 h-5"></i>
+                                    </a>
+                                    <a href="https://twitter.com/albarakah_rest" target="_blank" rel="noopener noreferrer" 
+                                       class="p-2 bg-amber-900 hover:bg-amber-700 rounded-full transition-all transform hover:scale-110" 
+                                       title="Follow us on Twitter">
+                                        <i data-feather="twitter" class="w-5 h-5"></i>
+                                    </a>
+                                    <a href="https://wa.me/971412345678" target="_blank" rel="noopener noreferrer" 
+                                       class="p-2 bg-green-700 hover:bg-green-600 rounded-full transition-all transform hover:scale-110" 
+                                       title="Contact us on WhatsApp">
+                                        <i data-feather="message-circle" class="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-amber-300">Find Us</h3>
+                    <div class="aspect-w-16 aspect-h-9">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3608.7946!2d55.2708!3d25.2048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43496ad9c645%3A0xbde66e1147b67d!2sDubai%20-%20United%20Arab%20Emirates!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s" class="w-full h-80 border-0 rounded-lg" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Component -->
+    <script src="components/footer.js"></script>
+    <custom-footer></custom-footer>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden flex items-center justify-center p-4">
+        <div class="relative max-w-4xl">
+            <img id="modal-image" src="" alt="" class="max-h-[90vh]">
+            <button id="close-modal" class="absolute -top-12 right-0 text-amber-500 hover:text-amber-400 transition-colors">
+                <i data-feather="x" class="w-8 h-8"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
